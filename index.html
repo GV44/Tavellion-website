@@ -25,7 +25,7 @@
   --teal:#39a6a3; --gold:#c9a227; --green:#3fb98a;
   --ink:#132430; --mut:#5a6b76; --soft:#8496a1;
   --paper:#ffffff; --bg:#f6fafd; --bg2:#eef5fa; --rule:#e3edf3; --rule2:#d3e3ec;
-  --maxw:1180px; --navh:72px; --rad:18px;
+  --maxw:1180px; --navh:72px; --rad:18px; --bannerH:34px;
   --shadow:0 1px 2px rgba(7,20,32,.05),0 14px 34px rgba(7,20,32,.10);
   --shadow-lift:0 2px 6px rgba(7,20,32,.06),0 26px 54px rgba(7,20,32,.16);
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -43,7 +43,7 @@ p{margin:0}
 section{position:relative}
 
 /* ============ SCROLL PROGRESS RAIL ============ */
-#rail{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;
+#rail{position:fixed;top:var(--bannerH);left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;
   background:linear-gradient(90deg,var(--acc-3),var(--acc) 55%,var(--teal));z-index:200;transition:transform .08s linear;will-change:transform}
 
 
@@ -77,9 +77,10 @@ section{position:relative}
 @media(max-width:860px){.cmp-row{grid-template-columns:1fr;gap:5px;padding:14px 16px}.cmp-head{display:none}.cmp-row .q{margin-bottom:4px}}
 
 /* ============ NAV ============ */
-.site{position:fixed;top:0;left:0;right:0;z-index:120;transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s}
+.site{position:fixed;top:var(--bannerH);left:0;right:0;z-index:120;transition:background .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s}
 .site.solid{background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--rule)}
 .top{max-width:var(--maxw);margin:0 auto;height:var(--navh);display:flex;align-items:center;gap:26px;padding:0 28px}
+.dev-banner{position:fixed;top:0;left:0;right:0;height:var(--bannerH);line-height:var(--bannerH);text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#ffd9a0;background:rgba(245,158,11,.13);border-bottom:1px solid rgba(245,158,11,.3);white-space:nowrap;overflow:hidden;padding:0 12px;z-index:200}
 .brand{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--navy)}
 .brand img{width:34px;height:auto;transform:translateY(-11px);margin-right:-8px}
 .brand-txt{display:flex;flex-direction:column;line-height:1.05;justify-content:center}
@@ -124,7 +125,7 @@ section{position:relative}
   radial-gradient(1100px 620px at 88% -8%,rgba(31,156,224,.14),transparent 60%),
   radial-gradient(800px 500px at -6% 120%,rgba(57,166,163,.10),transparent 55%),
   linear-gradient(180deg,#fbfdff 0%,#f4f9fd 100%);
-  padding:calc(var(--navh) + 40px) 0 90px;overflow:hidden;min-height:100vh;display:flex;align-items:center}
+  padding:calc(var(--navh) + var(--bannerH) + 40px) 0 90px;overflow:hidden;min-height:100vh;display:flex;align-items:center}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;width:100%}
 .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--rule2);color:var(--mut);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(7,20,32,.05)}
@@ -386,7 +387,7 @@ footer{background:var(--deep);color:#9fb8c7;padding:72px 0 40px}
 .foot-bottom a{color:var(--acc-3);font-weight:600}
 
 /* ============ MOBILE NAV OVERLAY ============ */
-.mobile-nav{position:fixed;inset:var(--navh) 0 0 0;background:#fff;z-index:110;transform:translateX(100%);transition:transform .4s var(--ease);padding:26px 28px;box-shadow:-20px 0 60px rgba(7,20,32,.14)}
+.mobile-nav{position:fixed;inset:calc(var(--navh) + var(--bannerH)) 0 0 0;background:#fff;z-index:110;transform:translateX(100%);transition:transform .4s var(--ease);padding:26px 28px;box-shadow:-20px 0 60px rgba(7,20,32,.14)}
 .mobile-nav.open{transform:translateX(0)}
 .mobile-nav a{display:block;font-size:22px;font-weight:700;color:var(--navy);padding:15px 0;border-bottom:1px solid var(--rule)}
 .mobile-nav .btn{margin-top:24px;width:100%;justify-content:center}
@@ -482,6 +483,7 @@ html.dark-theme .site.solid{background:rgba(9,20,31,.82);box-shadow:0 1px 0 var(
 </style>
 </head>
 <body>
+<div class="dev-banner">🚧 This site is still in development</div>
 <div id="rail"></div>
 
 <header class="site" id="site">
