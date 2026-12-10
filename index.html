@@ -213,6 +213,8 @@ footer.foot{background:var(--paper-2);border-top:1px solid var(--line);padding:6
 .os-preview{position:relative;max-width:1080px;margin:0 auto 56px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0a0603}
 .os-preview__frame{width:100%;height:100%;border:0;display:block}
 @media(max-width:640px){.os-preview{aspect-ratio:4/3;border-radius:12px}}
+.os-caption{max-width:1080px;margin:-40px auto 48px;text-align:center;font-size:.78rem;line-height:1.4;color:var(--ink-soft);white-space:nowrap}
+@media(max-width:640px){.os-caption{text-align:center;padding:0 8px;white-space:normal;max-width:92%}}
 
 .dev-banner{position:fixed;top:0;left:0;right:0;height:34px;line-height:34px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#fff;background:#52525b;border-bottom:1px solid #3f3f46;white-space:nowrap;overflow:hidden;padding:0 12px;z-index:200}
 </style>
@@ -298,11 +300,12 @@ footer.foot{background:var(--paper-2);border-top:1px solid var(--line);padding:6
     <div class="head rv">
       <span class="kicker">Avellion OS</span>
       <h2>A work environment, not a chat tab.</h2>
-      <p class="lede">Avellion isn't a bolt-on widget. It's a self-hosted operating environment, the Assistant lives inside it, connects to your tools, and runs as part of your company, not a third party's.</p>
+      <p class="lede">Avellion isn't a bolt-on widget. It's a self-hosted operating environment, the Assistant lives inside it, connects to your tools, and runs as part of your company, not a third party's. Meet Spikey, your Assistant's animated companion and emotion engine 1.0, who reacts and expresses through every conversation to give your AI a face.</p>
     </div>
     <div class="os-preview rv">
       <iframe id="os-preview-frame" class="os-preview__frame" title="Avellion OS desktop preview"></iframe>
     </div>
+    <p class="os-caption">A simplified preview. The actual Avellion OS is much more advanced and powerful.</p>
     <script type="text/html" id="os-preview-src">
 <!doctype html>
 <html lang="en">
@@ -388,6 +391,58 @@ body{background:var(--abyss)}
 .taskbar__time{font:600 .8125rem var(--font-display);color:var(--signal);display:block}
 .taskbar__date{font:var(--type-caption);color:var(--ballast);display:block}
 
+
+/* ===== interactive app preview windows ===== */
+.os-windows{position:absolute;inset:0;z-index:6;pointer-events:none}
+.os-window{position:absolute;width:min(480px,54%);height:min(320px,66%);background:var(--hull);border:1px solid var(--line-border);border-radius:10px;box-shadow:var(--shadow-window);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:scale(.96) translateY(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.os-window--open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+.os-window__bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--keel);border-bottom:1px solid var(--line-border);flex-shrink:0;cursor:grab;user-select:none}
+.os-window__bar b{flex:1;font:600 12px var(--font-mono);color:var(--signal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.os-window__close{border:none;background:color-mix(in srgb,var(--signal) 9%,transparent);color:var(--ballast);width:20px;height:20px;border-radius:5px;cursor:pointer;font-size:13px;line-height:1;flex-shrink:0;padding:0}
+.os-window__close:hover{background:var(--danger);color:#fff}
+.os-window__body{flex:1;overflow:hidden;padding:10px;font:400 12px/1.5 var(--font-body);color:var(--signal);display:flex;flex-direction:column;gap:7px;min-height:0}
+.pv-note{font:400 10.5px var(--font-mono);color:var(--pressure);margin-top:auto;padding-top:6px;border-top:1px dashed var(--line-border)}
+.pv-split{display:flex;gap:8px;flex:1;min-height:0}
+.pv-side{width:82px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;font-size:11px}
+.pv-side .pv-item{padding:4px 6px;border-radius:5px;color:var(--ballast);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-side .pv-item--active{background:color-mix(in srgb,var(--fluorescence) 16%,transparent);color:var(--fluorescence)}
+.pv-main{flex:1;display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden}
+.pv-row{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:6px;background:color-mix(in srgb,var(--signal) 4%,transparent);font-size:11px}
+.pv-row b{flex:1;color:var(--signal);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-row span{color:var(--pressure);font:400 10px var(--font-mono);flex-shrink:0}
+.pv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.pv-card{background:color-mix(in srgb,var(--signal) 5%,transparent);border:1px solid var(--line-border);border-radius:8px;padding:8px}
+.pv-card b{display:block;font:600 17px var(--font-mono);color:var(--fluorescence);line-height:1.1}
+.pv-card span{font:400 10px var(--font-mono);color:var(--pressure)}
+.pv-msg{padding:6px 8px;border-radius:8px;font-size:11px;max-width:88%}
+.pv-msg b{display:block;font:500 9px var(--font-mono);color:var(--pressure);margin-bottom:2px}
+.pv-msg p{margin:0;color:var(--signal)}
+.pv-msg--in{background:color-mix(in srgb,var(--fluorescence) 13%,transparent);border-left:2px solid var(--fluorescence)}
+.pv-msg--out{background:color-mix(in srgb,var(--signal) 7%,transparent);align-self:flex-end}
+.pv-input{margin-top:auto;display:flex;align-items:center;gap:6px;background:var(--input-bg);border:1px solid var(--line-border);border-radius:8px;padding:6px 8px;font-size:11px;color:var(--pressure)}
+.pv-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font:500 9px var(--font-mono)}
+.pv-day{aspect-ratio:1;border-radius:4px;background:color-mix(in srgb,var(--signal) 4%,transparent);display:flex;align-items:center;justify-content:center;color:var(--ballast)}
+.pv-day--hd{background:none;color:var(--pressure);aspect-ratio:auto;padding:2px 0}
+.pv-day--event{background:color-mix(in srgb,var(--fluorescence) 26%,transparent);color:var(--fluorescence)}
+.pv-bars{display:flex;align-items:flex-end;gap:4px;height:40px;padding-top:4px}
+.pv-bars i{flex:1;background:linear-gradient(180deg,var(--fluorescence),var(--sediment));border-radius:2px}
+.taskbar__task--active{background:color-mix(in srgb,var(--fluorescence) 18%,transparent)}
+.taskbar__task--active .taskbar__task-icon{color:var(--fluorescence)}
+
+/* ===== mobile: compact taskbar (icon-only, apps flex) ===== */
+@media(max-width:520px){
+  .taskbar__task-label{display:none}
+  .taskbar{gap:3px;padding:0 4px}
+  .taskbar__tasks{flex:1 1 auto}
+  .taskbar__task{flex:1 1 0;min-width:0;padding:6px 2px}
+  .taskbar__task-icon{width:26px;height:26px}
+  .taskbar__task-icon svg{width:26px;height:26px}
+  .taskbar__start{width:34px;height:34px}
+  .taskbar__start-logo{width:26px;height:26px}
+  .taskbar__clock{flex-shrink:0;gap:0}
+  .taskbar__time{font-size:11px}
+  .taskbar__date{display:none}
+}
 </style>
 </head>
 <body>
@@ -400,18 +455,11 @@ body{background:var(--abyss)}
       </div>
     </div>
     <div class="os-desktop__icons" aria-label="Apps">
-      <button type="button" class="os-desktop-icon os-desktop-icon-chat" title="Chat" aria-label="Chat">
-        <span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
-        <span class="os-desktop-icon__label">Chat</span>
-      </button>
-      <button type="button" class="os-desktop-icon os-desktop-icon-settings" title="Settings" aria-label="Settings">
-        <span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
-        <span class="os-desktop-icon__label">Settings</span>
-      </button>
-      <button type="button" class="os-desktop-icon os-desktop-icon-explorer" title="Explorer" aria-label="Explorer">
-        <span class="os-desktop-icon__icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20a8 8 0 0 1 8-8h11l6 6h19a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#ffb454"/><path d="M6 26h52v18a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8Z" fill="#ffc76e"/><path d="M6 26h52" stroke="#e09a30" stroke-width="2" fill="none"/></svg></span>
-        <span class="os-desktop-icon__label">Explorer</span>
-      </button>
+      <button type="button" class="os-desktop-icon os-desktop-icon-chat" data-app="chat" title="Chat" aria-label="Chat"><span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span><span class="os-desktop-icon__label">Chat</span></button>
+      <button type="button" class="os-desktop-icon" data-app="mail" title="Mail" aria-label="Mail"><span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="os-desktop-icon__label">Mail</span></button>
+      <button type="button" class="os-desktop-icon" data-app="notes" title="Notes" aria-label="Notes"><span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><span class="os-desktop-icon__label">Notes</span></button>
+      <button type="button" class="os-desktop-icon" data-app="files" title="Files" aria-label="Files"><span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span class="os-desktop-icon__label">Files</span></button>
+      <button type="button" class="os-desktop-icon" data-app="eden-metrics" title="Eden Metrics" aria-label="Eden Metrics"><span class="os-desktop-icon__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-3M12 16V8M17 16v-6" stroke-width="2.4"/></svg></span><span class="os-desktop-icon__label">Metrics</span></button>
     </div>
     <div class="os-desktop__watermark" aria-hidden="true">
       <svg class="os-desktop__watermark-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(46.00,178.17) scale(2.249707) translate(-324.586,-321.309)">
@@ -424,6 +472,36 @@ body{background:var(--abyss)}
 <path fill="#25B9A3" d="M 462.425781 373.96875 429.882812 360.238281 431.15625 357.21875 463.699219 370.949219 Z"/>
 </g></svg>
       <span class="os-desktop__watermark-wordmark">AVELLION OS</span>
+    </div>
+    <div class="os-windows" aria-hidden="true">
+      <div class="os-window" data-app="chat" role="dialog" aria-label="Chat preview">
+        <div class="os-window__bar"><b>Chat · Avellion Assistant</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-msg pv-msg--in"><b>Avellion Assistant</b><p>On your infra, not the cloud. What do you need?</p></div><div class="pv-msg pv-msg--out"><p>Draft a Q4 report from my notes.</p></div><div class="pv-input">Ask your assistant…</div><p class="pv-note">Chat with your private, on-prem AI assistant.</p></div>
+      </div>
+      <div class="os-window" data-app="mail" role="dialog" aria-label="Mail preview">
+        <div class="os-window__bar"><b>Mail</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-split"><div class="pv-side"><span class="pv-item pv-item--active">Inbox 3</span><span class="pv-item">Sent</span><span class="pv-item">Drafts</span></div><div class="pv-main"><div class="pv-row"><b>Meeting re: launch</b><span>09:12</span></div><div class="pv-row"><b>Invoice #204</b><span>Yesterday</span></div><div class="pv-row"><b>Weekly digest</b><span>Mon</span></div></div></div><p class="pv-note">Your email, managed on-prem.</p></div>
+      </div>
+      <div class="os-window" data-app="notes" role="dialog" aria-label="Notes preview">
+        <div class="os-window__bar"><b>Notes</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-split"><div class="pv-side"><span class="pv-item pv-item--active">All Notes</span><span class="pv-item">Projects</span><span class="pv-item">Ideas</span></div><div class="pv-main"><div class="pv-row"><b>Launch checklist</b><span>2m ago</span></div><div class="pv-row"><b>Client calls</b><span>Today</span></div><div class="pv-row"><b>Book ideas</b><span>Last wk</span></div></div></div><p class="pv-note">Capture ideas and documents.</p></div>
+      </div>
+      <div class="os-window" data-app="files" role="dialog" aria-label="Files preview">
+        <div class="os-window__bar"><b>Files · Explorer</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-split"><div class="pv-side"><span class="pv-item pv-item--active">This PC</span><span class="pv-item">Documents</span><span class="pv-item">Projects</span></div><div class="pv-main"><div class="pv-row"><b>report.pdf</b><span>1.2 MB</span></div><div class="pv-row"><b>budget.xlsx</b><span>340 KB</span></div><div class="pv-row"><b>notes.txt</b><span>8 KB</span></div></div></div><p class="pv-note">Browse and open your files.</p></div>
+      </div>
+      <div class="os-window" data-app="calendar" role="dialog" aria-label="Calendar preview">
+        <div class="os-window__bar"><b>Calendar</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-cal"><span class="pv-day pv-day--hd">M</span><span class="pv-day pv-day--hd">T</span><span class="pv-day pv-day--hd">W</span><span class="pv-day pv-day--hd">T</span><span class="pv-day pv-day--hd">F</span><span class="pv-day pv-day--hd">S</span><span class="pv-day pv-day--hd">S</span><span class="pv-day">1</span><span class="pv-day">2</span><span class="pv-day pv-day--event">3</span><span class="pv-day">4</span><span class="pv-day">5</span><span class="pv-day">6</span><span class="pv-day">7</span><span class="pv-day">8</span><span class="pv-day">9</span><span class="pv-day">10</span><span class="pv-day pv-day--event">11</span><span class="pv-day">12</span><span class="pv-day">13</span><span class="pv-day">14</span></div><p class="pv-note">Schedule, reminders and events.</p></div>
+      </div>
+      <div class="os-window" data-app="settings" role="dialog" aria-label="Settings preview">
+        <div class="os-window__bar"><b>Settings</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-split"><div class="pv-side"><span class="pv-item pv-item--active">General</span><span class="pv-item">Appearance</span><span class="pv-item">Network</span><span class="pv-item">Security</span></div><div class="pv-main"><div class="pv-row"><b>Theme</b><span>Copper-tide</span></div><div class="pv-row"><b>Auto-update</b><span>On</span></div><div class="pv-row"><b>Post-quantum</b><span>Ready</span></div></div></div><p class="pv-note">Configure your Avellion OS.</p></div>
+      </div>
+      <div class="os-window" data-app="eden-metrics" role="dialog" aria-label="Eden Metrics preview">
+        <div class="os-window__bar"><b>Eden Metrics</b><button class="os-window__close" type="button" aria-label="Close">✕</button></div>
+        <div class="os-window__body"><div class="pv-grid"><div class="pv-card"><b>12m</b><span>Uptime</span></div><div class="pv-card"><b>7</b><span>Sessions</span></div><div class="pv-card"><b>3</b><span>Builds</span></div><div class="pv-card"><b>34%</b><span>CPU</span></div></div><div class="pv-bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:82%"></i></div><p class="pv-note">Watch your system + AI activity.</p></div>
+      </div>
     </div>
   </div>
   <div class="taskbar" role="toolbar" aria-label="Taskbar">
@@ -439,29 +517,13 @@ body{background:var(--abyss)}
 </g></svg>
     </button>
     <div class="taskbar__tasks">
-      <button class="taskbar__task taskbar__task--pinned" type="button" title="Settings" aria-label="Settings">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
-      </button>
-      <button class="taskbar__task taskbar__task--front" type="button">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
-        <span class="taskbar__task-label">Chat</span>
-      </button>
-      <button class="taskbar__task" type="button">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
-        <span class="taskbar__task-label">Files</span>
-      </button>
-      <button class="taskbar__task" type="button">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
-        <span class="taskbar__task-label">mail-app</span>
-      </button>
-      <button class="taskbar__task" type="button">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>
-        <span class="taskbar__task-label">Notes</span>
-      </button>
-      <button class="taskbar__task" type="button">
-        <span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-        <span class="taskbar__task-label">Calendar</span>
-      </button>
+      <button class="taskbar__task taskbar__task--pinned" type="button" data-app="settings" title="Settings" aria-label="Settings"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span></button>
+      <button class="taskbar__task taskbar__task--front" type="button" data-app="chat"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="taskbar__task-label">Chat</span></button>
+      <button class="taskbar__task" type="button" data-app="files"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span><span class="taskbar__task-label">Files</span></button>
+      <button class="taskbar__task" type="button" data-app="mail"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="taskbar__task-label">Mail</span></button>
+      <button class="taskbar__task" type="button" data-app="notes"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><span class="taskbar__task-label">Notes</span></button>
+      <button class="taskbar__task" type="button" data-app="calendar"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="taskbar__task-label">Calendar</span></button>
+      <button class="taskbar__task" type="button" data-app="eden-metrics" title="Eden Metrics"><span class="taskbar__task-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-3M12 16V8M17 16v-6" stroke-width="2.4"/></svg></span><span class="taskbar__task-label">Metrics</span></button>
     </div>
     <div class="taskbar__clock">
       <span id="time" class="taskbar__time"></span>
@@ -654,11 +716,50 @@ function Xf(){return Yf+=1,`sk`+Yf}var Zf=`M340.9 202 L332 205.5 L336.9 209.2 L3
 })();
 
 <\/script>
+
+<script>
+/* ===== interactive app windows (preview-only) ===== */
+(function(){
+  var shell=document.querySelector('.app-shell--os');
+  if(!shell)return;
+  var container=document.querySelector('.os-windows');
+  if(!container)return;
+  var z=10,cascade=0,wins={};
+  container.querySelectorAll('.os-window').forEach(function(w){wins[w.getAttribute('data-app')]=w;});
+  function top(w){w.style.zIndex=++z;}
+  function mark(app,on){
+    shell.querySelectorAll('[data-app]').forEach(function(b){
+      if(b.getAttribute('data-app')!==app)return;
+      if(b.classList.contains('os-desktop-icon'))b.classList.toggle('os-desktop-icon--active',on);
+      else if(b.classList.contains('taskbar__task'))b.classList.toggle('taskbar__task--active',on);
+    });
+  }
+  function open(app){
+    var w=wins[app];if(!w)return;
+    var off=(cascade%6)*16;cascade++;
+    w.style.left=(16+off)+'px';w.style.top=(12+off)+'px';
+    w.classList.add('os-window--open');top(w);mark(app,true);
+  }
+  function close(app){var w=wins[app];if(w)w.classList.remove('os-window--open');mark(app,false);}
+  shell.querySelectorAll('.os-desktop-icon[data-app],.taskbar__task[data-app]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var app=btn.getAttribute('data-app'),w=wins[app];
+      if(!w)return;
+      if(w.classList.contains('os-window--open')){top(w);mark(app,true);}else{open(app);}
+    });
+  });
+  container.querySelectorAll('.os-window__close').forEach(function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();var w=b.closest('.os-window');if(w)close(w.getAttribute('data-app'));});
+  });
+  container.querySelectorAll('.os-window__bar').forEach(function(bar){
+    bar.addEventListener('mousedown',function(){var w=bar.closest('.os-window');if(w)top(w);});
+  });
+})();
+<\/script>
 </body>
 </html>
-
-    </script>
-    <script>(function(){var f=document.getElementById('os-preview-frame');var s=document.getElementById('os-preview-src');if(f&&s){f.srcdoc=s.textContent.replace('<\\/script>','</scr'+'ipt>');}})();</script>
+</script>
+    <script>(function(){var f=document.getElementById('os-preview-frame');var s=document.getElementById('os-preview-src');if(f&&s){f.srcdoc=s.textContent.split('<\\/script>').join('</scr'+'ipt>');}})();</script>
     <div class="os-grid">
       <div class="os-item rv">
         <div class="num">01 · The Assistant</div>
