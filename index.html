@@ -213,7 +213,7 @@ footer.foot{background:var(--paper-2);border-top:1px solid var(--line);padding:6
 }
 .os-preview{position:relative;max-width:1080px;margin:0 auto 56px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#0a0603}
 .os-preview__frame{width:100%;height:100%;border:0;display:block}
-@media(max-width:640px){.os-preview{aspect-ratio:4/3;border-radius:12px}}
+@media(max-width:640px){.os-preview{aspect-ratio:3/4;border-radius:12px}}
 .os-caption{max-width:1080px;margin:-40px auto 48px;text-align:center;font-size:.78rem;line-height:1.4;color:var(--ink-soft);white-space:nowrap}
 @media(max-width:640px){.os-caption{text-align:center;padding:0 8px;white-space:normal;max-width:92%}}
 
@@ -468,6 +468,9 @@ body{background:var(--abyss)}
 @keyframes os-hint-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .os-hint.is-dismissed{opacity:0}
 @media(max-width:520px){.os-hint__text{font-size:.78rem;padding:6px 12px;white-space:normal;max-width:74%;text-align:center}}
+</style>
+<style>/* MOBILE OS-PREVIEW OPTIMIZATION (Option 2): hide watermark + clean centered hint band */
+@media(max-width:520px){.os-desktop__watermark{display:none!important}.os-hint__text{top:auto!important;bottom:52px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;max-width:84%!important;white-space:normal!important;text-align:center!important}}
 </style>
 </head>
 <body>
